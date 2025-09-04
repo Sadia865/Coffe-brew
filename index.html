@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew Haven | Artisan Coffee Experience</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'hazel': '#8B5A2B',
+          'latte': '#F5E7D9',
+          'espresso': '#3E2723',
+          'golden': '#D4A017',
+          'mocha': '#7B4F2C',
+        },
+        fontFamily: {
+          'body': ['"Inter"', 'sans-serif'],        // Clean & readable for paragraphs
+          'display': ['"Nothing You Could Do"', 'cursive'], // Hero / Logo / headings
+          'serif': ['"Playfair Display"', 'serif'], // Elegant headings for sections
+        },
+      }
+    }
+  }
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+<!-- AOS CSS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<!-- Feather Icons -->
+<script src="https://unpkg.com/feather-icons"></script>
+
+<style>
+.hero-bg {
+  background-image: linear-gradient(rgba(62,39,35,0.4), rgba(62,39,35,0.4)), url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80');
+}
+.menu-item:hover .menu-img {transform: scale(1.05);}
+.cart-count {top:-8px; right:-8px;}
+/* Tailwind Custom Colors */
+:root {
+  --golden: #D4AF37;
+  --hazel: #A0522D;
+  --latte: #FAF0E6;
+  --espresso: #4B3621;
+}
+
+/* Global Body Styles */
+body {
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+  background-color: var(--latte);
+  color: #333;
+}
+body {
+  font-family: 'body'; /* smooth and readable */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'display'; /* bold, stylish headings */
+}
+
+.section-title {
+  font-family: 'serif'; /* elegant & classic for section headings */
+}
+
+.hero h1, .hero p {
+  font-family: 'display';
+}
+
+/* Scroll fade-in animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heading-animate {
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+  animation-delay: 0.2s;
+}
+
+/* Light background section */
+.light-bg h1,
+.light-bg h2,
+.light-bg h3,
+.light-bg h4,
+.light-bg h5,
+.light-bg h6 {
+  --heading-color: #111111; /* dark color on light background */
+  text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.4); /* subtle shadow */
+}
+
+/* Dark background section */
+.dark-bg h1,
+.dark-bg h2,
+.dark-bg h3,
+.dark-bg h4,
+.dark-bg h5,
+.dark-bg h6 {
+  --heading-color: #ffffff; /* white on dark background */
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+
+
+/* Buttons */
+button, .btn {
+  background: var(--golden);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+button:hover, .btn:hover {
+  background: var(--hazel);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+}
+
+/* Links */
+a {
+  color: var(--golden);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+a:hover {
+  color: var(--hazel);
+  text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(to right, rgba(74, 43, 25, 0.85), rgba(212, 175, 55, 0.85)), url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--espresso);
+  margin-bottom: 1rem;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--golden);
+  margin-top: 10px;
+  border-radius: 2px;
+}
+
+/* FAQ Toggle */
+.faq-item {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.faq-item:hover {
+  transform: translateX(5px);
+}
+.faq-answer {
+  display: none;
+  margin-top: 0.5rem;
+  color: #555;
+}
+.faq-item.active .faq-answer {
+  display: block;
+}
+
+/* Footer */
+footer {
+  background: var(--espresso);
+  color: var(--latte);
+  padding: 4rem 0;
+}
+footer a:hover {
+  color: var(--golden);
+}
+
+/* Scroll Animations Example */
+[data-aos] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+  transition-property: opacity, transform;
+}
+
+</style>
+</head>
+<body class="bg-latte font-serif text-espresso transition-colors duration-500">
+
+<!-- Navigation -->
+<nav class="fixed w-full bg-white/80 backdrop-blur-sm shadow-sm z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-20 items-center">
+     
+
+<!-- With this styled text logo: -->
+<div class="flex-shrink-0 flex items-center">
+  <span class="text-3xl md:text-4xl font-display text-espresso tracking-wider hover:text-golden transition-all duration-500 cursor-pointer">
+    Brew Haven
+  </span>
+</div>
+
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <input type="text" placeholder="Search drinks, pastries..." class="w-full pl-4 pr-10 py-2 rounded-full border border-latte focus:outline-none focus:ring-2 focus:ring-golden bg-white/80">
+          <button class="absolute right-2 top-1/2 transform -translate-y-1/2 text-hazel hover:text-golden">
+            <i data-feather="search"></i>
+          </button>
+        </div>
+      </div>
+      <div class="hidden md:flex space-x-10">
+        <a href="#" class="text-hazel hover:text-golden transition duration-300">Home</a>
+        <a href="#menu" class="text-hazel hover:text-golden transition duration-300">Menu</a>
+        <a href="#shop" class="text-hazel hover:text-golden transition duration-300">Shop</a>
+        <a href="#blog" class="text-hazel hover:text-golden transition duration-300">Blog</a>
+        <a href="#about" class="text-hazel hover:text-golden transition duration-300">About</a>
+        <a href="#faq" class="text-hazel hover:text-golden transition duration-300">FAQ</a>
+        <a href="#contact" class="text-hazel hover:text-golden transition duration-300">Contact</a>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button class="relative p-2 rounded-full text-hazel hover:bg-latte transition duration-300">
+          <i data-feather="shopping-cart"></i>
+          <span class="cart-count absolute text-xs bg-golden text-white rounded-full w-5 h-5 flex items-center justify-center font-bold hidden">0</span>
+        </button>
+        <button class="hidden md:inline-flex items-center px-4 py-2 border border-hazel text-hazel hover:bg-hazel hover:text-white transition duration-300 rounded-full">Sign In</button>
+        <button class="md:hidden p-2 rounded-md text-hazel focus:outline-none" id="mobile-menu-button">
+          <i data-feather="menu"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="md:hidden hidden bg-white/95 backdrop-blur-sm" id="mobile-menu">
+    <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+      <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-hazel">Home</a>
+      <a href="#menu" class="block px-3 py-2 rounded-md text-base font-medium text-hazel">Menu</a>
+      <a href="#shop" class="block px-3 py-2 rounded-md text-base font-medium text-hazel">Shop</a>
+      <a href="#blog" class="block px-3 py-2 rounded-md text-base font-medium text-hazel">Blog</a>
+      <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-hazel">About</a>
+      <a href="#faq" class="block px-3 py-2 rounded-md text-base font-medium text-hazel">FAQ</a>
+      <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-hazel">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-bg bg-cover bg-center h-screen flex items-center text-white relative overflow-hidden">
+  <div class="absolute inset-0 bg-[url('/static/coffee-spatter.png')] opacity-20 mix-blend-overlay" data-aos="fade" data-aos-duration="1500"></div>
+  <div class="container mx-auto px-6 z-10 text-center">
+    <h1 class="text-5xl md:text-7xl font-display mb-4" data-aos="fade-down">Artisan Coffee<br>Crafted with Love</h1>
+    <p class="text-xl max-w-2xl mx-auto mb-10" data-aos="fade-down" data-aos-delay="200">Single-origin beans roasted to perfection in small batches for that exquisite cup every time.</p>
+    <div class="space-x-4" data-aos="fade-up" data-aos-delay="400">
+      <button class="bg-golden hover:bg-amber-600 text-white font-medium py-3 px-8 rounded-full transition duration-300 transform hover:scale-105" onclick="window.location.href='#menu'">Explore Menu</button>
+      <button class="border-2 border-white hover:bg-white hover:text-hazel text-white font-medium py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">Order Online</button>
+    </div>
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <i data-feather="chevron-down" class="w-8 h-8 text-white"></i>
+    </div>
+  </div>
+</section>
+
+<!-- Menu Section -->
+<section class="py-20 container mx-auto px-6 relative" id="menu">
+  <div class="text-center mb-16">
+    <h2 class="text-4xl font-medium mb-4" data-aos="fade-up">Our Specialties</h2>
+    <div class="w-20 h-1 bg-golden mx-auto" data-aos="fade-up" data-aos-delay="200"></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition duration-300" data-aos="fade-up">
+      <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-latte flex items-center justify-center"><i data-feather="coffee" class="text-hazel w-10 h-10"></i></div>
+      <h3 class="text-2xl font-medium mb-3">Hot Coffee</h3>
+      <p class="text-gray-600 mb-6">Classic and seasonal hot brews made from our premium beans.</p>
+      <button class="text-golden hover:text-hazel font-medium">View Selection</button>
+    </div>
+    <div class="text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition duration-300" data-aos="fade-up" data-aos-delay="100">
+      <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-latte flex items-center justify-center"><i data-feather="droplet" class="text-hazel w-10 h-10"></i></div>
+      <h3 class="text-2xl font-medium mb-3">Cold Brew</h3>
+      <p class="text-gray-600 mb-6">Smooth, refreshing cold brews steeped for 18 hours for maximum flavor.</p>
+      <button class="text-golden hover:text-hazel font-medium">View Selection</button>
+    </div>
+    <div class="text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition duration-300" data-aos="fade-up" data-aos-delay="200">
+      <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-latte flex items-center justify-center"><i data-feather="zap" class="text-hazel w-10 h-10"></i></div>
+      <h3 class="text-2xl font-medium mb-3">Espresso</h3>
+      <p class="text-gray-600 mb-6">Rich, bold espresso shots, perfect as a pick-me-up or a base for drinks.</p>
+      <button class="text-golden hover:text-hazel font-medium">View Selection</button>
+    </div>
+  </div>
+</section>
+
+<!-- Shop Section -->
+<section class="py-20 bg-latte" id="shop">
+  <div class="container mx-auto px-6 text-center mb-16">
+    <h2 class="text-4xl font-medium mb-4" data-aos="fade-up">Shop Our Products</h2>
+    <div class="w-20 h-1 bg-golden mx-auto" data-aos="fade-up" data-aos-delay="200"></div>
+  </div>
+  <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition" data-aos="fade-up">
+      <img src="c3.avif" alt="Coffee Beans" class="rounded-xl mb-4">
+      <h3 class="text-xl font-medium mb-2">Premium Coffee Beans</h3>
+      <p class="text-gray-600 mb-4">$25 / 500g</p>
+      <button class="bg-golden text-white py-2 px-4 rounded-full hover:bg-amber-600 transition">Add to Cart</button>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+      <img src="nitro.webp" alt="Mug" class="rounded-xl mb-4">
+      <h3 class="text-xl font-medium mb-2">Brew Haven Mug</h3>
+      <p class="text-gray-600 mb-4">$15</p>
+      <button class="bg-golden text-white py-2 px-4 rounded-full hover:bg-amber-600 transition">Add to Cart</button>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+      <img src="cofee.avif" alt="Coffee Grinder" class="rounded-xl mb-4">
+      <h3 class="text-xl font-medium mb-2">Coffee Grinder</h3>
+      <p class="text-gray-600 mb-4">$45</p>
+      <button class="bg-golden text-white py-2 px-4 rounded-full hover:bg-amber-600 transition">Add to Cart</button>
+    </div>
+  </div>
+</section>
+<!-- Blog Section -->
+<section class="py-20 container mx-auto px-6" id="blog">
+  <div class="text-center mb-16">
+    <h2 class="text-4xl font-medium mb-4" data-aos="fade-up">Coffee Insights & Tips</h2>
+    <div class="w-20 h-1 bg-golden mx-auto" data-aos="fade-up" data-aos-delay="200"></div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition" data-aos="fade-up">
+      <img src="caranel.avif" class="rounded-xl mb-4" alt="Blog 1">
+      <h3 class="text-xl font-medium mb-2">Perfect Espresso at Home</h3>
+      <p class="text-gray-600 mb-4">Learn how to craft the perfect espresso in your kitchen with these simple steps.</p>
+      <a href="#" class="text-golden font-medium hover:text-hazel">Read More →</a>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+      <img src="i4.avif" class="rounded-xl mb-4" alt="Blog 2">
+      <h3 class="text-xl font-medium mb-2">Cold Brew Secrets</h3>
+      <p class="text-gray-600 mb-4">Unlock the secrets of smooth and rich cold brew coffee right in your own kitchen.</p>
+      <a href="#" class="text-golden font-medium hover:text-hazel">Read More →</a>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6 hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+      <img src="i3.avif" class="rounded-xl mb-4" alt="Blog 3">
+      <h3 class="text-xl font-medium mb-2">Choosing Your Beans</h3>
+      <p class="text-gray-600 mb-4">Explore the different types of coffee beans and how to select the perfect one for your taste.</p>
+      <a href="#" class="text-golden font-medium hover:text-hazel">Read More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="py-20 bg-latte" id="about">
+  <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+    <div data-aos="fade-right">
+      <img src="cafe.avif" class="rounded-xl shadow-lg" alt="About Brew Haven">
+    </div>
+    <div data-aos="fade-left">
+      <h2 class="text-4xl font-medium mb-6">Our Story</h2>
+      <p class="text-gray-700 mb-4">Brew Haven started with a passion for bringing the finest artisan coffee to the community. Our beans are sourced from sustainable farms and roasted in small batches to ensure the perfect flavor in every cup.</p>
+      <p class="text-gray-700 mb-6">From classic espresso to innovative seasonal drinks, we aim to create a coffee experience that delights and inspires. Every cup tells a story.</p>
+      <button class="bg-golden text-white py-3 px-6 rounded-full hover:bg-amber-600 transition">Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 container mx-auto px-6" id="faq">
+  <div class="text-center mb-16">
+    <h2 class="text-4xl font-medium mb-4" data-aos="fade-up">Frequently Asked Questions</h2>
+    <div class="w-20 h-1 bg-golden mx-auto" data-aos="fade-up" data-aos-delay="200"></div>
+  </div>
+  <div class="max-w-4xl mx-auto space-y-6">
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition" data-aos="fade-up">
+      <h3 class="text-xl font-medium mb-2">Do you offer vegan options?</h3>
+      <p class="text-gray-600">Yes! We offer plant-based milk alternatives and vegan pastries for a complete experience.</p>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+      <h3 class="text-xl font-medium mb-2">Can I order online?</h3>
+      <p class="text-gray-600">Absolutely! You can order our coffee beans, mugs, and equipment online directly from our shop section.</p>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+      <h3 class="text-xl font-medium mb-2">Do you host coffee workshops?</h3>
+      <p class="text-gray-600">Yes! Join our monthly coffee workshops and learn everything from brewing to latte art from our experts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-20 bg-latte" id="contact">
+  <div class="container mx-auto px-6 text-center mb-16">
+    <h2 class="text-4xl font-medium mb-4" data-aos="fade-up">Get in Touch</h2>
+    <div class="w-20 h-1 bg-golden mx-auto mb-8" data-aos="fade-up" data-aos-delay="200"></div>
+    <p class="text-gray-700 max-w-xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="300">Have questions, feedback, or want to collaborate? Fill out the form below, and we’ll get back to you as soon as possible.</p>
+  </div>
+  <div class="max-w-3xl mx-auto">
+    <form class="bg-white p-10 rounded-xl shadow space-y-6" data-aos="fade-up">
+      <div>
+        <label class="block text-gray-700 mb-2">Name</label>
+        <input type="text" class="w-full p-3 border border-latte rounded-lg focus:outline-none focus:ring-2 focus:ring-golden" placeholder="Your Name">
+      </div>
+      <div>
+        <label class="block text-gray-700 mb-2">Email</label>
+        <input type="email" class="w-full p-3 border border-latte rounded-lg focus:outline-none focus:ring-2 focus:ring-golden" placeholder="Your Email">
+      </div>
+      <div>
+        <label class="block text-gray-700 mb-2">Message</label>
+        <textarea class="w-full p-3 border border-latte rounded-lg focus:outline-none focus:ring-2 focus:ring-golden" rows="5" placeholder="Your Message"></textarea>
+      </div>
+      <button class="bg-golden text-white py-3 px-6 rounded-full hover:bg-amber-600 transition w-full">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-espresso text-latte py-12">
+  <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8 text-center md:text-left">
+    <div data-aos="fade-up">
+      <h3 class="text-2xl font-medium mb-4">Brew Haven</h3>
+      <p>Your go-to destination for artisan coffee, crafted with passion and precision.</p>
+    </div>
+    <div data-aos="fade-up" data-aos-delay="100">
+      <h3 class="text-2xl font-medium mb-4">Quick Links</h3>
+      <ul>
+        <li><a href="#menu" class="hover:text-golden">Menu</a></li>
+        <li><a href="#shop" class="hover:text-golden">Shop</a></li>
+        <li><a href="#blog" class="hover:text-golden">Blog</a></li>
+        <li><a href="#contact" class="hover:text-golden">Contact</a></li>
+      </ul>
+    </div>
+    <div data-aos="fade-up" data-aos-delay="200">
+      <h3 class="text-2xl font-medium mb-4">Connect</h3>
+      <p>Email: hello@brewhaven.com</p>
+      <p>Phone: +123 456 7890</p>
+      <div class="flex justify-center md:justify-start mt-4 space-x-4">
+        <a href="#" class="hover:text-golden"><i data-feather="facebook"></i></a>
+        <a href="#" class="hover:text-golden"><i data-feather="instagram"></i></a>
+        <a href="#" class="hover:text-golden"><i data-feather="twitter"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="text-center mt-12 text-gray-400">© 2025 Brew Haven. All rights reserved.</div>
+</footer>
+
+<script>
+  AOS.init();
+  feather.replace();
+
+  // Mobile Menu Toggle
+  const menuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuButton.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 1000, // animation duration
+    once: true,     // animate only once
+    easing: 'ease-in-out',
+  });
+  feather.replace();
+  
+</script>
+<script>
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>
